@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utsab Bastola</title>
+<meta name="description" content="Utsab Bastola, developer and philosopher. The integration of imagination and creation.">
+<style>
+  :root {
+    --bg: #05060d;
+    --panel: rgba(12, 14, 28, 0.7);
+    --text: #e8ecff;
+    --muted: #8a92b8;
+    --neon-a: #00f0ff;
+    --neon-b: #ff2bd6;
+    --neon-c: #b6ff3b;
+    --nav-h: 64px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* ---------- Animated background ---------- */
+  .bg {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(0,240,255,0.12), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,43,214,0.12), transparent 40%),
+      var(--bg);
+  }
+  .bg::before {
+    content: ""; position: absolute; inset: -50%;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,43,214,0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: drift 20s linear infinite;
+  }
+  @keyframes drift {
+    from { transform: perspective(500px) rotateX(60deg) translateY(0); }
+    to   { transform: perspective(500px) rotateX(60deg) translateY(56px); }
+  }
+  .orb {
+    position: absolute; width: 340px; height: 340px; border-radius: 50%;
+    filter: blur(90px); opacity: 0.35; animation: float 14s ease-in-out infinite alternate;
+  }
+  .orb.a { background: var(--neon-a); top: -80px; left: -80px; }
+  .orb.b { background: var(--neon-b); bottom: -100px; right: -60px; animation-delay: -6s; }
+  @keyframes float {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(60px, 40px) scale(1.15); }
+  }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 4vw, 48px);
+    background: rgba(5, 6, 13, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,240,255,0.15);
+    animation: slideDown 0.8s ease both;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .logo {
+    font-weight: 700; letter-spacing: 0.12em; text-decoration: none; color: var(--text);
+    text-shadow: 0 0 10px rgba(0,240,255,0.6);
+  }
+  .nav-links { display: flex; gap: clamp(12px, 3vw, 32px); list-style: none; }
+  .nav-links a {
+    position: relative; color: var(--muted); text-decoration: none;
+    text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.15em;
+    padding: 6px 0; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-b));
+    box-shadow: 0 0 8px var(--neon-a); transition: width 0.35s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+  /* ---------- Sections (no scrolling; one view at a time) ---------- */
+  main {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  }
+  section {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+    text-align: center; padding: 16px clamp(16px, 5vw, 64px);
+    overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(30px) scale(0.98);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+  }
+  section.active { opacity: 1; visibility: visible; transform: none; }
+
+  /* ---------- Type ---------- */
+  .eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--neon-a); margin-bottom: 12px; opacity: 0;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 5.5rem); font-weight: 800; line-height: 1.05;
+    letter-spacing: 0.02em; margin-bottom: 14px;
+    background: linear-gradient(90deg, var(--neon-a), #fff, var(--neon-b));
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 6s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(0,240,255,0.25));
+  }
+  @keyframes sheen { to { background-position: 200% center; } }
+  .roles {
+    font-size: clamp(0.95rem, 2.2vw, 1.25rem); color: var(--neon-c);
+    text-shadow: 0 0 10px rgba(182,255,59,0.5); letter-spacing: 0.08em; margin-bottom: 16px;
+  }
+  .tagline {
+    font-style: italic; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 560px; margin-bottom: 30px;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 4.5vw, 2.8rem); margin-bottom: 18px;
+    color: var(--text); text-shadow: 0 0 14px rgba(255,43,214,0.5);
+  }
+  h4 {
+    font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--neon-b); margin-bottom: 4px; text-shadow: 0 0 8px rgba(255,43,214,0.5);
+  }
+
+  /* Staggered reveal for children when a section becomes active */
+  section.active .eyebrow { animation: rise 0.7s 0.1s ease forwards; }
+  section.active h1, section.active h2 { animation: rise 0.8s 0.2s ease both; }
+  section.active .roles, section.active .tagline, section.active .essay { animation: rise 0.8s 0.35s ease both; }
+  section.active .cards, section.active .about-grid, section.active .contact-grid { animation: rise 0.8s 0.5s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Hover cards ---------- */
+  .cards, .card-grid {
+    display: grid; gap: clamp(14px, 2.5vw, 26px);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    width: min(900px, 100%);
+    perspective: 900px;
+  }
+  .card {
+    position: relative; padding: 24px 20px; border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid rgba(0,240,255,0.2);
+    text-decoration: none; color: var(--text);
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    overflow: hidden;
+    will-change: transform;
+    display: block;
+  }
+  /* glowing sweep that follows the cursor */
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0,240,255,0.22), transparent 55%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .card:hover::before { opacity: 1; }
+  .card:hover {
+    border-color: var(--neon-b);
+    box-shadow: 0 0 22px rgba(255,43,214,0.45), 0 0 48px rgba(0,240,255,0.2), inset 0 0 18px rgba(255,43,214,0.08);
+  }
+  .card .icon {
+    font-size: 1.9rem; margin-bottom: 10px; display: inline-block;
+    transition: transform 0.4s ease, filter 0.4s;
+  }
+  .card:hover .icon { transform: scale(1.2) rotate(-6deg); filter: drop-shadow(0 0 10px var(--neon-c)); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; letter-spacing: 0.04em; }
+  .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .card .tag {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--neon-c); margin-top: 8px; text-shadow: 0 0 8px rgba(182,255,59,0.4);
+  }
+  .card .value { font-size: 0.92rem; color: var(--neon-c); word-break: break-all; }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid; gap: clamp(18px, 3vw, 36px);
+    grid-template-columns: 1fr 1fr;
+    width: min(960px, 100%); align-items: start; text-align: left;
+  }
+  .essay {
+    font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.8;
+    color: #cfd5f0; padding: 26px 28px; border-radius: 16px; background: var(--panel);
+    border: 1px solid rgba(255,43,214,0.25);
+    box-shadow: 0 0 30px rgba(255,43,214,0.08);
+  }
+  .interests { display: flex; flex-direction: column; gap: 14px; }
+  .interests h4 { margin-bottom: 0; }
+  .interests .card { padding: 16px 18px; }
+  .interests .card .icon { font-size: 1.5rem; margin-bottom: 4px; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid; gap: clamp(18px, 3vw, 36px);
+    grid-template-columns: 1.2fr 1fr;
+    width: min(960px, 100%); align-items: start; text-align: left;
+  }
+  form {
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 24px; border-radius: 16px; background: var(--panel);
+    border: 1px solid rgba(0,240,255,0.2);
+  }
+  label { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  input, textarea {
+    width: 100%; margin-top: 6px; padding: 11px 13px; border-radius: 10px;
+    background: rgba(5,6,13,0.8); color: var(--text);
+    border: 1px solid rgba(0,240,255,0.25);
+    font: inherit; font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  textarea { resize: none; height: 84px; }
+  .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .name-row > div { min-width: 0; }
+  button { position: relative; z-index: 2; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  #form-status { min-height: 1.2em; font-size: 0.9rem; color: var(--neon-c); text-align: center; }
+  #form-status.error { color: var(--neon-b); }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--neon-a);
+    box-shadow: 0 0 14px rgba(0,240,255,0.35);
+  }
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+  button {
+    margin-top: 4px; padding: 13px; border: none; border-radius: 10px; cursor: pointer;
+    font: inherit; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #05060d;
+    background: linear-gradient(90deg, var(--neon-a), var(--neon-b));
+    box-shadow: 0 0 16px rgba(0,240,255,0.4);
+    transition: transform 0.25s, box-shadow 0.3s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(255,43,214,0.6); }
+  .contact-side .card-grid { grid-template-columns: 1fr 1fr; width: 100%; gap: 12px; }
+  .contact-side .card { padding: 16px 14px; }
+  .contact-side .card .icon { font-size: 1.4rem; margin-bottom: 4px; }
+  .contact-side .card h3 { font-size: 0.95rem; }
+  .contact-side .card .value { font-size: 0.8rem; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    position: fixed; bottom: 8px; left: 0; right: 0; text-align: center;
+    font-size: 0.72rem; color: rgba(138,146,184,0.6); letter-spacing: 0.1em; pointer-events: none;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    :root { --nav-h: 56px; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.08em; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .essay { padding: 18px; font-size: 0.95rem; line-height: 1.6; }
+    .interests .card { padding: 12px 14px; }
+    .interests .card p { font-size: 0.85rem; }
+    form { padding: 16px; gap: 8px; }
+    textarea { height: 70px; }
+    .name-row { grid-template-columns: 1fr; gap: 8px; }
+    .tagline { margin-bottom: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    section.active * { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+</div>
+
+<nav>
+  <a href="#home" class="logo">UB</a>
+  <ul class="nav-links">
+    <li><a href="#home" data-link="home">Home</a></li>
+    <li><a href="#about" data-link="about">About</a></li>
+    <li><a href="#contact" data-link="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <p class="eyebrow">Welcome</p>
+    <h1>Utsab Bastola</h1>
+    <p class="roles">DEVELOPER &nbsp;•&nbsp; PHILOSOPHER</p>
+    <p class="tagline">The integration of imagination and creation.</p>
+
+    <div class="cards">
+      <div class="card" data-tilt>
+        <div class="icon">◈</div>
+        <h3>Question</h3>
+        <p>Asking what things mean, and why they matter, before asking how to make them.</p>
+      </div>
+      <div class="card" data-tilt>
+        <div class="icon">✦</div>
+        <h3>Imagine</h3>
+        <p>Holding possibilities open long enough for them to become real.</p>
+      </div>
+      <div class="card" data-tilt>
+        <div class="icon">⌘</div>
+        <h3>Build</h3>
+        <p>Turning ideas into working software, one deliberate line at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <h2>Who I Am</h2>
+    <div class="about-grid">
+      <div class="essay">
+        <p>I am a developer, philosopher, skeptic, and lifelong learner with a deep curiosity about technology, science, and the nature of reality.</p>
+      </div>
+
+      <div class="interests">
+        <h4>Interests</h4>
+
+        <a class="card" href="https://github.com/Utsab-Bastola" target="_blank" rel="noopener" data-tilt>
+          <div class="icon">⌘</div>
+          <h3>Coding</h3>
+          <p>Code is thought made executable.</p>
+          <span class="tag">GitHub: Utsab-Bastola</span>
+        </a>
+
+        <a class="card" href="https://www.chess.com/member/The_Utsab_X" target="_blank" rel="noopener" data-tilt>
+          <div class="icon">♞</div>
+          <h3>Chess</h3>
+          <p>Every position is a question with one honest answer.</p>
+          <span class="tag">chess.com: The_Utsab_X</span>
+        </a>
+
+        <a class="card" href="https://en.wikipedia.org/wiki/FC_Barcelona" target="_blank" rel="noopener" data-tilt>
+          <div class="icon">⚽</div>
+          <h3>Football</h3>
+          <p>Lifelong Culer. Més que un club.</p>
+          <span class="tag">FC Barcelona</span>
+        </a>
+
+        <a class="card" href="https://substack.com/@utsabbastola10" target="_blank" rel="noopener" data-tilt>
+          <div class="icon">∞</div>
+          <h3>Philosophy</h3>
+          <p>Questions worth asking, followed all the way to the end.</p>
+          <span class="tag">Substack: @utsabbastola10</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's Connect</h2>
+    <div class="contact-grid">
+
+      <form id="contact-form" action="https://formsubmit.co/utsabbastolaofficial@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New message from your portfolio">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+        <div class="name-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+          </div>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" id="send-btn">Send Message</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-side">
+        <div class="card-grid">
+          <a class="card" href="https://x.com/utsabbastola10" target="_blank" rel="noopener" data-tilt>
+            <div class="icon">𝕏</div>
+            <h3>X</h3>
+            <p class="value">@utsabbastola10</p>
+          </a>
+          <a class="card" href="https://instagram.com/utsabbastola10" target="_blank" rel="noopener" data-tilt>
+            <div class="icon">◎</div>
+            <h3>Instagram</h3>
+            <p class="value">@utsabbastola10</p>
+          </a>
+          <a class="card" href="https://facebook.com/utsabbastola10" target="_blank" rel="noopener" data-tilt>
+            <div class="icon">f</div>
+            <h3>Facebook</h3>
+            <p class="value">@utsabbastola10</p>
+          </a>
+          <a class="card" href="https://www.linkedin.com/in/utsab-bastola-050b5044a/" target="_blank" rel="noopener" data-tilt>
+            <div class="icon">in</div>
+            <h3>LinkedIn</h3>
+            <p class="value">Utsab Bastola</p>
+          </a>
+          <a class="card" href="https://www.reddit.com/user/GloriousPurpose001" target="_blank" rel="noopener" data-tilt>
+            <div class="icon">◉</div>
+            <h3>Reddit</h3>
+            <p class="value">GloriousPurpose001</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 UTSAB BASTOLA</footer>
+
+<script>
+  // ---- Section switching driven by the URL hash ----
+  const sections = document.querySelectorAll("section");
+  const links = document.querySelectorAll("[data-link]");
+
+  function show(id) {
+    const target = document.getElementById(id) ? id : "home";
+    sections.forEach(s => s.classList.toggle("active", s.id === target));
+    links.forEach(a => a.classList.toggle("active", a.dataset.link === target));
+  }
+
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1) || "home");
+
+  // ---- Hover tilt and cursor glow on cards ----
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("[data-tilt]").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.setProperty("--mx", x + "px");
+      card.style.setProperty("--my", y + "px");
+      if (!reduceMotion) {
+        const rx = ((y / r.height) - 0.5) * -10;
+        const ry = ((x / r.width) - 0.5) * 10;
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      }
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // ---- Contact form: send with fetch so errors can be shown on the page ----
+  const form = document.getElementById("contact-form");
+  const sendBtn = document.getElementById("send-btn");
+  const statusEl = document.getElementById("form-status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Honeypot: real visitors leave this empty; bots fill it in
+    if (form._honey && form._honey.value) return;
+
+    if (!form.checkValidity()) {
+      statusEl.textContent = "Please fill in every field with a valid email.";
+      statusEl.classList.add("error");
+      form.reportValidity();
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+    statusEl.textContent = "";
+    statusEl.classList.remove("error");
+
+    try {
+      const response = await fetch(form.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      });
+
+      let data = {};
+      try { data = await response.json(); } catch (_) { /* non-JSON response */ }
+
+      if (response.ok && data.success !== false) {
+        statusEl.textContent = "Thanks. Your message has been sent.";
+        form.reset();
+      } else {
+        throw new Error(data.message || "Server rejected the message (HTTP " + response.status + ").");
+      }
+    } catch (err) {
+      console.error("Contact form error:", err);
+      statusEl.textContent = "Message could not be sent. Please try again in a moment.";
+      statusEl.classList.add("error");
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send Message";
+    }
+  });
+</script>
+</body>
+</html>
