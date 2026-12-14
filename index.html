@@ -6,6 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Utsab Bastola</title>
 <meta name="description" content="Utsab Bastola, developer and philosopher. The integration of imagination and creation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2305060d'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2300f0ff' stroke-width='2'/><text x='32' y='43' font-size='28' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' fill='%2300f0ff'>UB</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Utsab Bastola">
+<meta property="og:description" content="Developer and philosopher. The integration of imagination and creation.">
+<meta property="og:image" content="https://utsab-bastola.github.io/banner.png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="Utsab Bastola, Developer and Philosopher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://utsab-bastola.github.io/banner.png">
+<meta name="twitter:title" content="Utsab Bastola">
+<meta name="twitter:description" content="Developer and philosopher. The integration of imagination and creation.">
 <style>
   :root {
     --bg: #05060d;
@@ -267,6 +279,25 @@
     .tagline { margin-bottom: 20px; }
   }
 
+  /* ---------- Keyboard focus (visible only when tabbing) ---------- */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--neon-c);
+    outline-offset: 4px;
+    box-shadow: 0 0 14px rgba(182,255,59,0.5);
+  }
+
+  /* ---------- Latest writing link on Home ---------- */
+  .latest {
+    margin-top: 28px; font-size: 0.95rem; letter-spacing: 0.04em;
+  }
+  .latest a {
+    color: var(--neon-a); text-decoration: none;
+    text-shadow: 0 0 8px rgba(0,240,255,0.5);
+    border-bottom: 1px solid rgba(0,240,255,0.3); padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .latest a:hover { color: var(--neon-b); border-color: var(--neon-b); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     section.active * { opacity: 1 !important; transform: none !important; }
@@ -315,6 +346,7 @@
         <p>Turning ideas into working software, one deliberate line at a time.</p>
       </div>
     </div>
+    <p class="latest">Latest writing on <a href="https://substack.com/@utsabbastola10" target="_blank" rel="noopener">Substack</a> →</p>
   </section>
 
   <!-- ABOUT -->
